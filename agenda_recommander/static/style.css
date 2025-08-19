@@ -1,0 +1,91 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+.container {
+  max-width: 700px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #2575fc;
+}
+
+h2 {
+  margin-top: 30px;
+  color: #444;
+}
+
+.input-section {
+  margin-top: 20px;
+}
+
+.input-section input {
+  width: 70%;
+  padding: 12px;
+  font-size: 16px;
+  border: 2px solid #2575fc;
+  border-radius: 10px;
+  outline: none;
+}
+
+.input-section button {
+  padding: 12px 18px;
+  font-size: 16px;
+  margin-left: 10px;
+  border: none;
+  background: #2575fc;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.input-section button:hover {
+  background: #6a11cb;
+}
+
+#agenda {
+  margin-top: 30px;
+  text-align: left;
+}
+
+#agenda-list {
+  list-style: none;
+  padding: 0;
+}
+
+#agenda-list li {
+  background: #f0f4ff;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border-left: 5px solid #2575fc;
+  font-size: 16px;
+}
+
+#download-btn {
+  margin-top: 20px;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  background: #28a745;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#download-btn:hover {
+  background: #218838;
+}

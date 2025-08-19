@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personalized Agenda Recommender</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎯 Personalized Agenda Recommender</h1>
+    <p>Enter your interests and get your best-fit event sessions!</p>
+
+    <div class="input-section">
+      <input type="text" id="interests" placeholder="e.g. AI, Cybersecurity, Startups">
+      <button onclick="getRecommendations()">Get Agenda</button>
+    </div>
+
+    <div id="agenda">
+      <h2>Your Recommended Agenda</h2>
+      <ul id="agenda-list"></ul>
+      <button id="download-btn" style="display:none;" onclick="downloadAgenda()">📥 Download Agenda</button>
+    </div>
+  </div>
+
+  <script>
+    async function getRecommendations() {
+      const interests = document.getElementById("interests").value;
+      if (!interests.trim()) {
+        alert("Please enter your interests first!");
+        return;
+      }
+
+      const response = await fetch("/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ interests })
+      });
+
+      const data = await response.json();
+
+      const agendaList = document.getElementById("agenda-list");
+      agendaList.innerHTML = "";
+      if (data.length === 0) {
+        agendaList.innerHTML = "<li>No sessions found for your interests.</li>";
+      } else {
+        data.forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = ${item.Time} → ${item.Title};
+          agendaList.appendChild(li);
+        });
+        document.getElementById("download-btn").style.display = "block";
+      }
+    }
+
+    function downloadAgenda() {
+      window.location.href = "/download";
+    }
+  </script>
+</body>
+</html> 
